@@ -33,6 +33,8 @@ final class GameSession: ObservableObject {
         guard size.width > 1, size.height > 1 else { return }
         gameOverReturnTask?.cancel()
 
+        GameAudio.shared.prepareForGameplay()
+
         let scene = GameScene(size: size)
         scene.scaleMode = .resizeFill
         scene.session = self

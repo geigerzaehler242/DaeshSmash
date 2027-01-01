@@ -185,6 +185,7 @@ class GameScene: SKScene, SKPhysicsContactDelegate {
         bottomBound = self.frame.minY + (player.size.height / 2)
         
         //    playBackgroundMusic("background-music-aac.caf")
+        GameAudio.shared.prepareForGameplay()
         
         physicsWorld.gravity = CGVector(dx: 0, dy: 0)
         physicsWorld.contactDelegate = self
@@ -783,7 +784,7 @@ class GameScene: SKScene, SKPhysicsContactDelegate {
         // 4 - Bail out if you are shooting down or backwards
         //        if (offset.x < 0) { return }
         
-        run(SKAction.playSoundFileNamed("tank.caf", waitForCompletion: false))
+        GameAudio.shared.playTank()
         
         // 5 - OK to add now - you've double checked position
         addChild(projectile)
@@ -850,7 +851,7 @@ class GameScene: SKScene, SKPhysicsContactDelegate {
         // 4 - Bail out if you are shooting down or backwards
         if (offset.x < 0) { return }
         
-        run(SKAction.playSoundFileNamed("rifle.caf", waitForCompletion: false))
+        GameAudio.shared.playRifle()
         //afconvert -f caff -d LEI16@44100 -c 1 in.wav out.caf
         
         // 5 - OK to add now - you've double checked position
