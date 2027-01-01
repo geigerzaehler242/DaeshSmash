@@ -203,7 +203,6 @@
 				TargetAttributes = {
 					ED297F201AB31B910041FA4B = {
 						CreatedOnToolsVersion = 6.2;
-						DevelopmentTeam = Z79254QWB6;
 						LastSwiftMigration = 1020;
 					};
 					ED297F391AB31B910041FA4B = {
@@ -413,6 +412,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = Z79254QWB6;
 				INFOPLIST_FILE = DaeshSmash/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Daesh Smash";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.games";
@@ -434,6 +434,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = Z79254QWB6;
 				INFOPLIST_FILE = DaeshSmash/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Daesh Smash";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.games";
@@ -453,6 +454,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
+				DEVELOPMENT_TEAM = Z79254QWB6;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(SDKROOT)/Developer/Library/Frameworks",
 					"$(inherited)",
@@ -478,6 +480,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
+				DEVELOPMENT_TEAM = Z79254QWB6;
 				FRAMEWORK_SEARCH_PATHS = (
 					"$(SDKROOT)/Developer/Library/Frameworks",
 					"$(inherited)",
