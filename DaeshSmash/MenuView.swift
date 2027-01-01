@@ -55,7 +55,7 @@ struct MenuView: View {
 
                         if !store.isPurchased {
                             VStack(alignment: .trailing, spacing: 12) {
-                                Button("purchase App for no Ads") {
+                                Button("purchase App to Support Developer") {
                                     showPurchaseScreen = true
                                 }
                                 .font(.custom("Chalkduster", size: 24))
