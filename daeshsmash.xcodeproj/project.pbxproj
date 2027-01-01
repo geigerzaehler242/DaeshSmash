@@ -7,18 +7,22 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		ED297F271AB31B910041FA4B /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED297F261AB31B910041FA4B /* AppDelegate.swift */; };
+
+		A1B2C3D41AB31B910041FA01 /* DaeshSmashApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D41AB31B910041FA11 /* DaeshSmashApp.swift */; };
+		A1B2C3D41AB31B910041FA02 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D41AB31B910041FA12 /* ContentView.swift */; };
+		A1B2C3D41AB31B910041FA03 /* MenuView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D41AB31B910041FA13 /* MenuView.swift */; };
+		A1B2C3D41AB31B910041FA04 /* PurchaseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D41AB31B910041FA14 /* PurchaseView.swift */; };
+		A1B2C3D41AB31B910041FA05 /* GamePlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D41AB31B910041FA15 /* GamePlayView.swift */; };
+		A1B2C3D41AB31B910041FA06 /* GameOverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D41AB31B910041FA16 /* GameOverView.swift */; };
+		A1B2C3D41AB31B910041FA07 /* GameSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D41AB31B910041FA17 /* GameSession.swift */; };
+		A1B2C3D41AB31B910041FA08 /* StoreManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D41AB31B910041FA18 /* StoreManager.swift */; };
+		A1B2C3D41AB31B910041FA09 /* ScoreStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D41AB31B910041FA19 /* ScoreStore.swift */; };
 		ED297F291AB31B910041FA4B /* GameScene.sks in Resources */ = {isa = PBXBuildFile; fileRef = ED297F281AB31B910041FA4B /* GameScene.sks */; };
 		ED297F2B1AB31B910041FA4B /* GameScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED297F2A1AB31B910041FA4B /* GameScene.swift */; };
-		ED297F2D1AB31B910041FA4B /* GameViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED297F2C1AB31B910041FA4B /* GameViewController.swift */; };
-		ED297F301AB31B910041FA4B /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = ED297F2E1AB31B910041FA4B /* Main.storyboard */; };
 		ED297F321AB31B910041FA4B /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = ED297F311AB31B910041FA4B /* Images.xcassets */; };
 		ED297F351AB31B910041FA4B /* LaunchScreen.xib in Resources */ = {isa = PBXBuildFile; fileRef = ED297F331AB31B910041FA4B /* LaunchScreen.xib */; };
 		ED297F411AB31B910041FA4B /* DaeshSmashTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED297F401AB31B910041FA4B /* DaeshSmashTests.swift */; };
-		ED297F4B1AB31BF50041FA4B /* GameStartScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED297F4A1AB31BF50041FA4B /* GameStartScene.swift */; };
-		ED297F4D1AB31C7B0041FA4B /* GameOverScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED297F4C1AB31C7B0041FA4B /* GameOverScene.swift */; };
 		ED297F4F1AB31CFC0041FA4B /* sprites.atlas in Resources */ = {isa = PBXBuildFile; fileRef = ED297F4E1AB31CFC0041FA4B /* sprites.atlas */; };
-		ED297F511AB31D140041FA4B /* iAd.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = ED297F501AB31D140041FA4B /* iAd.framework */; };
 		ED297F571AB32A810041FA4B /* rifle.caf in Resources */ = {isa = PBXBuildFile; fileRef = ED297F561AB32A810041FA4B /* rifle.caf */; };
 		ED297F591AB32E030041FA4B /* tank.caf in Resources */ = {isa = PBXBuildFile; fileRef = ED297F581AB32E030041FA4B /* tank.caf */; };
 		ED297F5B1AB33E1D0041FA4B /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = ED297F5A1AB33E1D0041FA4B /* StoreKit.framework */; };
@@ -35,22 +39,26 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+
+		A1B2C3D41AB31B910041FA11 /* DaeshSmashApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DaeshSmashApp.swift; sourceTree = "<group>"; };
+		A1B2C3D41AB31B910041FA12 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		A1B2C3D41AB31B910041FA13 /* MenuView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuView.swift; sourceTree = "<group>"; };
+		A1B2C3D41AB31B910041FA14 /* PurchaseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PurchaseView.swift; sourceTree = "<group>"; };
+		A1B2C3D41AB31B910041FA15 /* GamePlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GamePlayView.swift; sourceTree = "<group>"; };
+		A1B2C3D41AB31B910041FA16 /* GameOverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameOverView.swift; sourceTree = "<group>"; };
+		A1B2C3D41AB31B910041FA17 /* GameSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameSession.swift; sourceTree = "<group>"; };
+		A1B2C3D41AB31B910041FA18 /* StoreManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreManager.swift; sourceTree = "<group>"; };
+		A1B2C3D41AB31B910041FA19 /* ScoreStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScoreStore.swift; sourceTree = "<group>"; };
 		ED297F211AB31B910041FA4B /* DaeshSmash.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = DaeshSmash.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		ED297F251AB31B910041FA4B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
-		ED297F261AB31B910041FA4B /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		ED297F281AB31B910041FA4B /* GameScene.sks */ = {isa = PBXFileReference; lastKnownFileType = file.sks; path = GameScene.sks; sourceTree = "<group>"; };
 		ED297F2A1AB31B910041FA4B /* GameScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameScene.swift; sourceTree = "<group>"; };
-		ED297F2C1AB31B910041FA4B /* GameViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameViewController.swift; sourceTree = "<group>"; };
-		ED297F2F1AB31B910041FA4B /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
 		ED297F311AB31B910041FA4B /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Images.xcassets; sourceTree = "<group>"; };
 		ED297F341AB31B910041FA4B /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/LaunchScreen.xib; sourceTree = "<group>"; };
 		ED297F3A1AB31B910041FA4B /* DaeshSmashTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DaeshSmashTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		ED297F3F1AB31B910041FA4B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		ED297F401AB31B910041FA4B /* DaeshSmashTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DaeshSmashTests.swift; sourceTree = "<group>"; };
-		ED297F4A1AB31BF50041FA4B /* GameStartScene.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GameStartScene.swift; sourceTree = "<group>"; };
-		ED297F4C1AB31C7B0041FA4B /* GameOverScene.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GameOverScene.swift; sourceTree = "<group>"; };
 		ED297F4E1AB31CFC0041FA4B /* sprites.atlas */ = {isa = PBXFileReference; lastKnownFileType = folder.skatlas; path = sprites.atlas; sourceTree = "<group>"; };
-		ED297F501AB31D140041FA4B /* iAd.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = iAd.framework; path = System/Library/Frameworks/iAd.framework; sourceTree = SDKROOT; };
 		ED297F561AB32A810041FA4B /* rifle.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = rifle.caf; sourceTree = "<group>"; };
 		ED297F581AB32E030041FA4B /* tank.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = tank.caf; sourceTree = "<group>"; };
 		ED297F5A1AB33E1D0041FA4B /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
@@ -62,7 +70,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				ED297F5B1AB33E1D0041FA4B /* StoreKit.framework in Frameworks */,
-				ED297F511AB31D140041FA4B /* iAd.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -80,7 +87,6 @@
 			isa = PBXGroup;
 			children = (
 				ED297F5A1AB33E1D0041FA4B /* StoreKit.framework */,
-				ED297F501AB31D140041FA4B /* iAd.framework */,
 				ED297F231AB31B910041FA4B /* DaeshSmash */,
 				ED297F3D1AB31B910041FA4B /* DaeshSmashTests */,
 				ED297F221AB31B910041FA4B /* Products */,
@@ -101,13 +107,17 @@
 			children = (
 				ED297F521AB31E2E0041FA4B /* Sounds */,
 				ED297F4E1AB31CFC0041FA4B /* sprites.atlas */,
-				ED297F261AB31B910041FA4B /* AppDelegate.swift */,
+				A1B2C3D41AB31B910041FA11 /* DaeshSmashApp.swift */,
+				A1B2C3D41AB31B910041FA12 /* ContentView.swift */,
+				A1B2C3D41AB31B910041FA13 /* MenuView.swift */,
+				A1B2C3D41AB31B910041FA14 /* PurchaseView.swift */,
+				A1B2C3D41AB31B910041FA15 /* GamePlayView.swift */,
+				A1B2C3D41AB31B910041FA16 /* GameOverView.swift */,
+				A1B2C3D41AB31B910041FA17 /* GameSession.swift */,
+				A1B2C3D41AB31B910041FA18 /* StoreManager.swift */,
+				A1B2C3D41AB31B910041FA19 /* ScoreStore.swift */,
 				ED297F281AB31B910041FA4B /* GameScene.sks */,
-				ED297F4A1AB31BF50041FA4B /* GameStartScene.swift */,
 				ED297F2A1AB31B910041FA4B /* GameScene.swift */,
-				ED297F4C1AB31C7B0041FA4B /* GameOverScene.swift */,
-				ED297F2C1AB31B910041FA4B /* GameViewController.swift */,
-				ED297F2E1AB31B910041FA4B /* Main.storyboard */,
 				ED297F311AB31B910041FA4B /* Images.xcassets */,
 				ED297F331AB31B910041FA4B /* LaunchScreen.xib */,
 				ED297F241AB31B910041FA4B /* Supporting Files */,
@@ -239,7 +249,6 @@
 				ED297F321AB31B910041FA4B /* Images.xcassets in Resources */,
 				ED297F571AB32A810041FA4B /* rifle.caf in Resources */,
 				ED297F291AB31B910041FA4B /* GameScene.sks in Resources */,
-				ED297F301AB31B910041FA4B /* Main.storyboard in Resources */,
 				ED297F591AB32E030041FA4B /* tank.caf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -258,11 +267,16 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				ED297F4D1AB31C7B0041FA4B /* GameOverScene.swift in Sources */,
+				A1B2C3D41AB31B910041FA01 /* DaeshSmashApp.swift in Sources */,
+				A1B2C3D41AB31B910041FA02 /* ContentView.swift in Sources */,
+				A1B2C3D41AB31B910041FA03 /* MenuView.swift in Sources */,
+				A1B2C3D41AB31B910041FA04 /* PurchaseView.swift in Sources */,
+				A1B2C3D41AB31B910041FA05 /* GamePlayView.swift in Sources */,
+				A1B2C3D41AB31B910041FA06 /* GameOverView.swift in Sources */,
+				A1B2C3D41AB31B910041FA07 /* GameSession.swift in Sources */,
+				A1B2C3D41AB31B910041FA08 /* StoreManager.swift in Sources */,
+				A1B2C3D41AB31B910041FA09 /* ScoreStore.swift in Sources */,
 				ED297F2B1AB31B910041FA4B /* GameScene.swift in Sources */,
-				ED297F4B1AB31BF50041FA4B /* GameStartScene.swift in Sources */,
-				ED297F2D1AB31B910041FA4B /* GameViewController.swift in Sources */,
-				ED297F271AB31B910041FA4B /* AppDelegate.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -285,14 +299,6 @@
 /* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
-		ED297F2E1AB31B910041FA4B /* Main.storyboard */ = {
-			isa = PBXVariantGroup;
-			children = (
-				ED297F2F1AB31B910041FA4B /* Base */,
-			);
-			name = Main.storyboard;
-			sourceTree = "<group>";
-		};
 		ED297F331AB31B910041FA4B /* LaunchScreen.xib */ = {
 			isa = PBXVariantGroup;
 			children = (
@@ -415,7 +421,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				INFOPLIST_FILE = daeshsmash/Info.plist;
+				INFOPLIST_FILE = DaeshSmash/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -432,7 +438,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				INFOPLIST_FILE = daeshsmash/Info.plist;
+				INFOPLIST_FILE = DaeshSmash/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",

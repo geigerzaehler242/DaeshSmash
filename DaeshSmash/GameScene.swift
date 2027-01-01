@@ -95,6 +95,9 @@ struct PhysicsCategory {
 
 class GameScene: SKScene, SKPhysicsContactDelegate {
     
+    weak var session: GameSession?
+    var gameHasEnded = false
+    
     var destX: CGFloat  = 0.0 //destination of player set with core motion
     var destY: CGFloat  = 0.0
     var destination: CGPoint = CGPoint()
@@ -118,13 +121,8 @@ class GameScene: SKScene, SKPhysicsContactDelegate {
     let daeshLabel = SKLabelNode(fontNamed: "Chalkduster")
     var daeshToGetMessage = "Daesh to get: "
     
-    let userDefaults = UserDefaults.standard
-    
-    
-    
-    
-    func appdelegate() -> AppDelegate {
-        return UIApplication.shared.delegate as! AppDelegate
+    override func willMove(from view: SKView) {
+        motionManager.stopAccelerometerUpdates()
     }
     
     func random() -> CGFloat {
@@ -240,7 +238,7 @@ class GameScene: SKScene, SKPhysicsContactDelegate {
             })
         }
         
-        switch self.appdelegate().userTotalScore {
+        switch ScoreStore.shared.userTotalScore {
             
         case 0: //level 1
             bodyCount = 100 //number of kills to exit level
@@ -443,7 +441,7 @@ class GameScene: SKScene, SKPhysicsContactDelegate {
             }
         }
         
-        monstersDestroyed = self.appdelegate().userTotalScore //current total monster destroyed from each level
+        monstersDestroyed = ScoreStore.shared.userTotalScore //current total monster destroyed from each level
         
         scoreLabel.text = message + "\(monstersDestroyed)"
         scoreLabel.fontSize = 12
@@ -570,9 +568,7 @@ class GameScene: SKScene, SKPhysicsContactDelegate {
             let actionMoveDone = SKAction.removeFromParent()
             
             let loseAction = SKAction.run() {
-                let reveal = SKTransition.flipHorizontal(withDuration: 0.5)
-                let gameOverScene = GameOverScene(size: self.size, won: false)
-                self.view?.presentScene(gameOverScene, transition: reveal)
+                self.presentGameOver(won: false)
             }
             monster.run(SKAction.sequence([actionMove, loseAction, actionMoveDone]))
             
@@ -651,9 +647,7 @@ class GameScene: SKScene, SKPhysicsContactDelegate {
         let actionMoveDone = SKAction.removeFromParent()
         
         let loseAction = SKAction.run() {
-            let reveal = SKTransition.flipHorizontal(withDuration: 0.5)
-            let gameOverScene = GameOverScene(size: self.size, won: false)
-            self.view?.presentScene(gameOverScene, transition: reveal)
+            self.presentGameOver(won: false)
         }
         monster.run(SKAction.sequence([actionMove, loseAction, actionMoveDone]))
     }
@@ -686,9 +680,7 @@ class GameScene: SKScene, SKPhysicsContactDelegate {
         let actionMove = SKAction.move(to: CGPoint(x: -truck.size.width/2, y: actualY), duration: TimeInterval(actualDuration))
         let actionMoveDone = SKAction.removeFromParent()
         let loseAction = SKAction.run() {
-            let reveal = SKTransition.flipHorizontal(withDuration: 0.5)
-            let gameOverScene = GameOverScene(size: self.size, won: false)
-            self.view?.presentScene(gameOverScene, transition: reveal)
+            self.presentGameOver(won: false)
         }
         truck.run(SKAction.sequence([actionMove, loseAction, actionMoveDone]))
     }
@@ -724,9 +716,7 @@ class GameScene: SKScene, SKPhysicsContactDelegate {
         let actionMove = SKAction.move(to: CGPoint(x: -monster.size.width/2, y: actualY), duration: TimeInterval(actualDuration))
         let actionMoveDone = SKAction.removeFromParent()
         let loseAction = SKAction.run() {
-            let reveal = SKTransition.flipHorizontal(withDuration: 0.5)
-            let gameOverScene = GameOverScene(size: self.size, won: false)
-            self.view?.presentScene(gameOverScene, transition: reveal)
+            self.presentGameOver(won: false)
         }
         monster.run(SKAction.sequence([actionMove, loseAction, actionMoveDone]))
     }
@@ -763,9 +753,7 @@ class GameScene: SKScene, SKPhysicsContactDelegate {
         let actionMove = SKAction.move(to: CGPoint(x: -tank.size.width/2, y: actualY), duration: TimeInterval(actualDuration))
         let actionMoveDone = SKAction.removeFromParent()
         let loseAction = SKAction.run() {
-            let reveal = SKTransition.flipHorizontal(withDuration: 0.5)
-            let gameOverScene = GameOverScene(size: self.size, won: false)
-            self.view?.presentScene(gameOverScene, transition: reveal)
+            self.presentGameOver(won: false)
         }
         tank.run(SKAction.sequence([actionMove, loseAction, actionMoveDone]))
         
@@ -909,16 +897,10 @@ class GameScene: SKScene, SKPhysicsContactDelegate {
         
         scoreLabel.text = message + "\(monstersDestroyed)"
         
-        if (monstersDestroyed >= bodyCount + self.appdelegate().userTotalScore) {
+        if (monstersDestroyed >= bodyCount + ScoreStore.shared.userTotalScore) {
             
-            self.appdelegate().userTotalScore = monstersDestroyed
-            
-            userDefaults.set(monstersDestroyed, forKey: "playerscore")
-            
-            motionManager.stopAccelerometerUpdates()
-            let reveal = SKTransition.flipHorizontal(withDuration: 0.25)
-            let gameOverScene = GameOverScene(size: self.size, won: true)
-            self.view?.presentScene(gameOverScene, transition: reveal)
+            ScoreStore.shared.userTotalScore = monstersDestroyed
+            presentGameOver(won: true)
         }
         
     }
@@ -928,7 +910,7 @@ class GameScene: SKScene, SKPhysicsContactDelegate {
         daeshGotten += 1
         daeshLabel.text = daeshToGetMessage + "\(bodyCount - daeshGotten)"
         
-        let monstersInTruck: Int = 5 + self.appdelegate().userTotalScore / (bodyCount * 5)   // make it more difficult the farther user goes by adding more monsters to truck
+        let monstersInTruck: Int = 5 + ScoreStore.shared.userTotalScore / (bodyCount * 5)   // make it more difficult the farther user goes by adding more monsters to truck
         
         for _ in 1...monstersInTruck {
             addMonsterFromTruck(truck.position) //spill out monsters when truck hit
@@ -950,14 +932,10 @@ class GameScene: SKScene, SKPhysicsContactDelegate {
         
         scoreLabel.text = message + "\(monstersDestroyed)"
         
-        if (monstersDestroyed > bodyCount + self.appdelegate().userTotalScore) {
+        if (monstersDestroyed > bodyCount + ScoreStore.shared.userTotalScore) {
             
-            self.appdelegate().userTotalScore = monstersDestroyed
-            
-            motionManager.stopAccelerometerUpdates()
-            let reveal = SKTransition.flipHorizontal(withDuration: 0.25)
-            let gameOverScene = GameOverScene(size: self.size, won: true)
-            self.view?.presentScene(gameOverScene, transition: reveal)
+            ScoreStore.shared.userTotalScore = monstersDestroyed
+            presentGameOver(won: true)
         }
     }
     
@@ -982,14 +960,10 @@ class GameScene: SKScene, SKPhysicsContactDelegate {
         
         scoreLabel.text = message + "\(monstersDestroyed)"
         
-        if (monstersDestroyed > bodyCount + self.appdelegate().userTotalScore) {
+        if (monstersDestroyed > bodyCount + ScoreStore.shared.userTotalScore) {
             
-            self.appdelegate().userTotalScore = monstersDestroyed
-            
-            motionManager.stopAccelerometerUpdates()
-            let reveal = SKTransition.flipHorizontal(withDuration: 0.25)
-            let gameOverScene = GameOverScene(size: self.size, won: true)
-            self.view?.presentScene(gameOverScene, transition: reveal)
+            ScoreStore.shared.userTotalScore = monstersDestroyed
+            presentGameOver(won: true)
         }
         
     }
@@ -1013,22 +987,17 @@ class GameScene: SKScene, SKPhysicsContactDelegate {
         
         //scoreLabel.text = message + "\(monstersDestroyed)"
         
-        //        if (monstersDestroyed > bodyCount + self.appdelegate().userTotalScore) {
+        //        if (monstersDestroyed > bodyCount + ScoreStore.shared.userTotalScore) {
         //
-        //            self.appdelegate().userTotalScore = monstersDestroyed
+        //            ScoreStore.shared.userTotalScore = monstersDestroyed
         //
-        //            let reveal = SKTransition.flipHorizontalWithDuration(0.25)
-        //            let gameOverScene = GameOverScene(size: self.size, won: false)
-        //            self.view?.presentScene(gameOverScene, transition: reveal)
+        //            presentGameOver(won: false)
         //        }
         
     }
     
     func endGame() {
-        motionManager.stopAccelerometerUpdates()
-        let reveal = SKTransition.flipHorizontal(withDuration: 0.25)
-        let gameOverScene = GameOverScene(size: self.size, won: false)
-        self.view?.presentScene(gameOverScene, transition: reveal)
+        presentGameOver(won: false)
     }
     
     func didBegin(_ contact: SKPhysicsContact) {
