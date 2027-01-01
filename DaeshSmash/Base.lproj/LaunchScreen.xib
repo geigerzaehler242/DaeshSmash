@@ -15,8 +15,8 @@
                 <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="camoflage" translatesAutoresizingMaskIntoConstraints="NO" id="8Qh-LG-AS4">
                     <rect key="frame" x="0.0" y="0.0" width="480" height="480"/>
                 </imageView>
-                <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" misplaced="YES" text="Daesh Smash" textAlignment="center" lineBreakMode="middleTruncation" baselineAdjustment="alignBaselines" minimumFontSize="18" translatesAutoresizingMaskIntoConstraints="NO" id="kId-c2-rCX">
-                    <rect key="frame" x="20" y="218" width="441" height="43"/>
+                <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Daesh Smash" textAlignment="center" lineBreakMode="middleTruncation" baselineAdjustment="alignBaselines" minimumFontSize="18" translatesAutoresizingMaskIntoConstraints="NO" id="kId-c2-rCX">
+                    <rect key="frame" x="20" y="218.5" width="440" height="43"/>
                     <fontDescription key="fontDescription" type="boldSystem" pointSize="36"/>
                     <nil key="highlightedColor"/>
                 </label>
@@ -25,9 +25,10 @@
             <constraints>
                 <constraint firstItem="kId-c2-rCX" firstAttribute="centerX" secondItem="iN0-l3-epB" secondAttribute="centerX" id="2EV-df-Hei"/>
                 <constraint firstItem="8Qh-LG-AS4" firstAttribute="top" secondItem="iN0-l3-epB" secondAttribute="top" id="goy-kd-HwR"/>
-                <constraint firstItem="kId-c2-rCX" firstAttribute="top" secondItem="iN0-l3-epB" secondAttribute="top" constant="218" id="gqR-O5-m0f"/>
+                <constraint firstItem="kId-c2-rCX" firstAttribute="centerY" secondItem="iN0-l3-epB" secondAttribute="centerY" id="gqR-O5-m0f"/>
                 <constraint firstItem="kId-c2-rCX" firstAttribute="centerX" secondItem="8Qh-LG-AS4" secondAttribute="centerX" id="rEc-zV-buN"/>
                 <constraint firstItem="8Qh-LG-AS4" firstAttribute="leading" secondItem="iN0-l3-epB" secondAttribute="leading" id="sb4-Py-rWk"/>
+                <constraint firstAttribute="trailing" secondItem="8Qh-LG-AS4" secondAttribute="trailing" id="trL-8Qh-AS4"/>
                 <constraint firstAttribute="bottom" secondItem="8Qh-LG-AS4" secondAttribute="bottom" id="uas-3v-ROo"/>
                 <constraint firstItem="kId-c2-rCX" firstAttribute="leading" secondItem="iN0-l3-epB" secondAttribute="leading" constant="20" id="xzZ-L7-rmO"/>
             </constraints>
