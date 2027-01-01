@@ -97,7 +97,7 @@ final class GameAudio: @unchecked Sendable {
                 engine.prepare()
                 try engine.start()
             }
-            startVoices()
+            try startVoices()
             graphReady = true
             return true
         } catch {
@@ -151,25 +151,34 @@ final class GameAudio: @unchecked Sendable {
         }
 
         if rifleVoices.isEmpty {
-            rifleVoices = makeVoices(format: rifleBuffer.format)
+            rifleVoices = try makeVoices(format: rifleBuffer.format)
         }
         if tankVoices.isEmpty {
-            tankVoices = makeVoices(format: tankBuffer.format)
+            tankVoices = try makeVoices(format: tankBuffer.format)
         }
     }
 
-    private func makeVoices(format: AVAudioFormat) -> [AVAudioPlayerNode] {
-        (0..<voiceCount).map { _ in
-            let node = AVAudioPlayerNode()
-            engine.attach(node)
-            engine.connect(node, to: engine.mainMixerNode, format: format)
-            return node
+    private func makeVoices(format: AVAudioFormat) throws -> [AVAudioPlayerNode] {
+        var nodes: [AVAudioPlayerNode] = []
+        do {
+            for _ in 0..<voiceCount {
+                let node = AVAudioPlayerNode()
+                engine.attach(node)
+                nodes.append(node)
+                try engine.connectNode(node, to: engine.mainMixerNode, format: format)
+            }
+            return nodes
+        } catch {
+            for node in nodes {
+                engine.detach(node)
+            }
+            throw error
         }
     }
 
-    private func startVoices() {
+    private func startVoices() throws {
         for node in rifleVoices + tankVoices where !node.isPlaying {
-            node.play()
+            try node.playAudio()
         }
     }
 
@@ -192,17 +201,28 @@ final class GameAudio: @unchecked Sendable {
         index += 1
         node.stop()
         node.scheduleBuffer(buffer, completionHandler: nil)
-        node.play()
+        do {
+            try node.playAudio()
+        } catch {
+            print("Could not play game audio: \(error)")
+        }
     }
 
     private func observeAudioLifecycle() {
         let center = NotificationCenter.default
         observers.append(center.addObserver(
-            forName: AVAudioSession.interruptionNotification,
+            forName: AVAudioSession.didBecomeInactiveNotification,
             object: AVAudioSession.sharedInstance(),
             queue: .main
         ) { [weak self] notification in
-            self?.handleInterruption(notification)
+            self?.handleSessionBecameInactive(notification)
+        })
+        observers.append(center.addObserver(
+            forName: AVAudioSession.resumptionRecommendationNotification,
+            object: AVAudioSession.sharedInstance(),
+            queue: .main
+        ) { [weak self] notification in
+            self?.handleResumptionRecommendation(notification)
         })
         observers.append(center.addObserver(
             forName: AVAudioSession.mediaServicesWereResetNotification,
@@ -220,23 +240,35 @@ final class GameAudio: @unchecked Sendable {
         })
     }
 
-    private func handleInterruption(_ notification: Notification) {
-        guard let rawType = notification.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt,
-              let type = AVAudioSession.InterruptionType(rawValue: rawType) else {
+    private func handleSessionBecameInactive(_ notification: Notification) {
+        guard let context = notification.userInfo?[AVAudioSession.deactivationContextKey]
+                as? AVAudioSession.DeactivationContext else {
             return
         }
 
-        switch type {
-        case .began:
+        switch context.source {
+        case .system:
             sessionReady = false
             prepareTask = nil
-        case .ended:
-            let rawOptions = notification.userInfo?[AVAudioSessionInterruptionOptionKey] as? UInt ?? 0
-            let options = AVAudioSession.InterruptionOptions(rawValue: rawOptions)
-            if options.contains(.shouldResume) {
-                prepareTask = nil
-                prepareForGameplay()
-            }
+        case .app:
+            break
+        @unknown default:
+            break
+        }
+    }
+
+    private func handleResumptionRecommendation(_ notification: Notification) {
+        guard let context = notification.userInfo?[AVAudioSession.resumptionContextKey]
+                as? AVAudioSession.ResumptionContext else {
+            return
+        }
+
+        switch context.recommendation {
+        case .shouldResume:
+            prepareTask = nil
+            prepareForGameplay()
+        case .shouldNotResume:
+            break
         @unknown default:
             break
         }
@@ -263,7 +295,7 @@ final class GameAudio: @unchecked Sendable {
             if !engine.isRunning {
                 try engine.start()
             }
-            startVoices()
+            try startVoices()
         } catch {
             print("Could not restart game audio engine: \(error)")
         }
