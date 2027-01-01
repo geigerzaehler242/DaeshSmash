@@ -3,7 +3,7 @@
 	archiveVersion = 1;
 	classes = {
 	};
-	objectVersion = 46;
+	objectVersion = 53;
 	objects = {
 
 /* Begin PBXBuildFile section */
@@ -15,6 +15,13 @@
 		ED297F321AB31B910041FA4B /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = ED297F311AB31B910041FA4B /* Images.xcassets */; };
 		ED297F351AB31B910041FA4B /* LaunchScreen.xib in Resources */ = {isa = PBXBuildFile; fileRef = ED297F331AB31B910041FA4B /* LaunchScreen.xib */; };
 		ED297F411AB31B910041FA4B /* DaeshSmashTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED297F401AB31B910041FA4B /* DaeshSmashTests.swift */; };
+		ED297F4B1AB31BF50041FA4B /* GameStartScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED297F4A1AB31BF50041FA4B /* GameStartScene.swift */; };
+		ED297F4D1AB31C7B0041FA4B /* GameOverScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED297F4C1AB31C7B0041FA4B /* GameOverScene.swift */; };
+		ED297F4F1AB31CFC0041FA4B /* sprites.atlas in Resources */ = {isa = PBXBuildFile; fileRef = ED297F4E1AB31CFC0041FA4B /* sprites.atlas */; };
+		ED297F511AB31D140041FA4B /* iAd.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = ED297F501AB31D140041FA4B /* iAd.framework */; };
+		ED297F571AB32A810041FA4B /* rifle.caf in Resources */ = {isa = PBXBuildFile; fileRef = ED297F561AB32A810041FA4B /* rifle.caf */; };
+		ED297F591AB32E030041FA4B /* tank.caf in Resources */ = {isa = PBXBuildFile; fileRef = ED297F581AB32E030041FA4B /* tank.caf */; };
+		ED297F5B1AB33E1D0041FA4B /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = ED297F5A1AB33E1D0041FA4B /* StoreKit.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -40,6 +47,13 @@
 		ED297F3A1AB31B910041FA4B /* DaeshSmashTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = DaeshSmashTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		ED297F3F1AB31B910041FA4B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		ED297F401AB31B910041FA4B /* DaeshSmashTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DaeshSmashTests.swift; sourceTree = "<group>"; };
+		ED297F4A1AB31BF50041FA4B /* GameStartScene.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GameStartScene.swift; sourceTree = "<group>"; };
+		ED297F4C1AB31C7B0041FA4B /* GameOverScene.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GameOverScene.swift; sourceTree = "<group>"; };
+		ED297F4E1AB31CFC0041FA4B /* sprites.atlas */ = {isa = PBXFileReference; lastKnownFileType = folder.skatlas; path = sprites.atlas; sourceTree = "<group>"; };
+		ED297F501AB31D140041FA4B /* iAd.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = iAd.framework; path = System/Library/Frameworks/iAd.framework; sourceTree = SDKROOT; };
+		ED297F561AB32A810041FA4B /* rifle.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = rifle.caf; sourceTree = "<group>"; };
+		ED297F581AB32E030041FA4B /* tank.caf */ = {isa = PBXFileReference; lastKnownFileType = file; path = tank.caf; sourceTree = "<group>"; };
+		ED297F5A1AB33E1D0041FA4B /* StoreKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = StoreKit.framework; path = System/Library/Frameworks/StoreKit.framework; sourceTree = SDKROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -47,6 +61,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				ED297F5B1AB33E1D0041FA4B /* StoreKit.framework in Frameworks */,
+				ED297F511AB31D140041FA4B /* iAd.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -63,6 +79,8 @@
 		ED297F181AB31B910041FA4B = {
 			isa = PBXGroup;
 			children = (
+				ED297F5A1AB33E1D0041FA4B /* StoreKit.framework */,
+				ED297F501AB31D140041FA4B /* iAd.framework */,
 				ED297F231AB31B910041FA4B /* DaeshSmash */,
 				ED297F3D1AB31B910041FA4B /* DaeshSmashTests */,
 				ED297F221AB31B910041FA4B /* Products */,
@@ -81,9 +99,13 @@
 		ED297F231AB31B910041FA4B /* DaeshSmash */ = {
 			isa = PBXGroup;
 			children = (
+				ED297F521AB31E2E0041FA4B /* Sounds */,
+				ED297F4E1AB31CFC0041FA4B /* sprites.atlas */,
 				ED297F261AB31B910041FA4B /* AppDelegate.swift */,
 				ED297F281AB31B910041FA4B /* GameScene.sks */,
+				ED297F4A1AB31BF50041FA4B /* GameStartScene.swift */,
 				ED297F2A1AB31B910041FA4B /* GameScene.swift */,
+				ED297F4C1AB31C7B0041FA4B /* GameOverScene.swift */,
 				ED297F2C1AB31B910041FA4B /* GameViewController.swift */,
 				ED297F2E1AB31B910041FA4B /* Main.storyboard */,
 				ED297F311AB31B910041FA4B /* Images.xcassets */,
@@ -116,6 +138,15 @@
 				ED297F3F1AB31B910041FA4B /* Info.plist */,
 			);
 			name = "Supporting Files";
+			sourceTree = "<group>";
+		};
+		ED297F521AB31E2E0041FA4B /* Sounds */ = {
+			isa = PBXGroup;
+			children = (
+				ED297F561AB32A810041FA4B /* rifle.caf */,
+				ED297F581AB32E030041FA4B /* tank.caf */,
+			);
+			name = Sounds;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -162,21 +193,26 @@
 		ED297F191AB31B910041FA4B /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
-				LastUpgradeCheck = 0620;
+				LastSwiftMigration = 0700;
+				LastSwiftUpdateCheck = 0700;
+				LastUpgradeCheck = 1020;
 				ORGANIZATIONNAME = pinionworks;
 				TargetAttributes = {
 					ED297F201AB31B910041FA4B = {
 						CreatedOnToolsVersion = 6.2;
+						DevelopmentTeam = Z79254QWB6;
+						LastSwiftMigration = 1020;
 					};
 					ED297F391AB31B910041FA4B = {
 						CreatedOnToolsVersion = 6.2;
+						LastSwiftMigration = 1020;
 						TestTargetID = ED297F201AB31B910041FA4B;
 					};
 				};
 			};
-			buildConfigurationList = ED297F1C1AB31B910041FA4B /* Build configuration list for PBXProject "DaeshSmash" */;
-			compatibilityVersion = "Xcode 3.2";
-			developmentRegion = English;
+			buildConfigurationList = ED297F1C1AB31B910041FA4B /* Build configuration list for PBXProject "daeshsmash" */;
+			compatibilityVersion = "Xcode 11.4";
+			developmentRegion = en;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				en,
@@ -198,10 +234,13 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				ED297F4F1AB31CFC0041FA4B /* sprites.atlas in Resources */,
 				ED297F351AB31B910041FA4B /* LaunchScreen.xib in Resources */,
 				ED297F321AB31B910041FA4B /* Images.xcassets in Resources */,
+				ED297F571AB32A810041FA4B /* rifle.caf in Resources */,
 				ED297F291AB31B910041FA4B /* GameScene.sks in Resources */,
 				ED297F301AB31B910041FA4B /* Main.storyboard in Resources */,
+				ED297F591AB32E030041FA4B /* tank.caf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -219,7 +258,9 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				ED297F4D1AB31C7B0041FA4B /* GameOverScene.swift in Sources */,
 				ED297F2B1AB31B910041FA4B /* GameScene.swift in Sources */,
+				ED297F4B1AB31BF50041FA4B /* GameStartScene.swift in Sources */,
 				ED297F2D1AB31B910041FA4B /* GameViewController.swift in Sources */,
 				ED297F271AB31B910041FA4B /* AppDelegate.swift in Sources */,
 			);
@@ -267,24 +308,37 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
 				CLANG_CXX_LIBRARY = "libc++";
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
 				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
 				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
 				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
 				CLANG_WARN_EMPTY_BODY = YES;
 				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
 				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
 				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
 				COPY_PHASE_STRIP = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
 				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_OPTIMIZATION_LEVEL = 0;
 				GCC_PREPROCESSOR_DEFINITIONS = (
 					"DEBUG=1",
@@ -297,7 +351,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 8.2;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
 				MTL_ENABLE_DEBUG_INFO = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
@@ -310,17 +364,28 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
 				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
 				CLANG_CXX_LIBRARY = "libc++";
 				CLANG_ENABLE_MODULES = YES;
 				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
 				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
 				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
 				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
 				CLANG_WARN_EMPTY_BODY = YES;
 				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
 				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
 				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
@@ -328,15 +393,18 @@
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_NO_COMMON_BLOCKS = YES;
 				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
 				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
 				GCC_WARN_UNDECLARED_SELECTOR = YES;
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 8.2;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				TARGETED_DEVICE_FAMILY = "1,2";
 				VALIDATE_PRODUCT = YES;
 			};
@@ -346,9 +414,16 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				INFOPLIST_FILE = DaeshSmash/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = daeshsmash/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.pinionworks.daeshsmash;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
 			};
 			name = Debug;
 		};
@@ -356,9 +431,16 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				INFOPLIST_FILE = DaeshSmash/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = daeshsmash/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 27.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.pinionworks.daeshsmash;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
 			};
 			name = Release;
 		};
@@ -375,8 +457,14 @@
 					"$(inherited)",
 				);
 				INFOPLIST_FILE = DaeshSmashTests/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "pinionworks.$(PRODUCT_NAME:rfc1034identifier)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/DaeshSmash.app/DaeshSmash";
 			};
 			name = Debug;
@@ -390,8 +478,14 @@
 					"$(inherited)",
 				);
 				INFOPLIST_FILE = DaeshSmashTests/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks @loader_path/Frameworks";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "pinionworks.$(PRODUCT_NAME:rfc1034identifier)";
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/DaeshSmash.app/DaeshSmash";
 			};
 			name = Release;
@@ -399,7 +493,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		ED297F1C1AB31B910041FA4B /* Build configuration list for PBXProject "DaeshSmash" */ = {
+		ED297F1C1AB31B910041FA4B /* Build configuration list for PBXProject "daeshsmash" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				ED297F421AB31B910041FA4B /* Debug */,
@@ -415,6 +509,7 @@
 				ED297F461AB31B910041FA4B /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
 		};
 		ED297F471AB31B910041FA4B /* Build configuration list for PBXNativeTarget "DaeshSmashTests" */ = {
 			isa = XCConfigurationList;
@@ -423,6 +518,7 @@
 				ED297F491AB31B910041FA4B /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
 	};

@@ -2,8 +2,6 @@
 //  DaeshSmashTests.swift
 //  DaeshSmashTests
 //
-//  Created by fernando marto on 2015-03-13.
-//  Copyright (c) 2015 pinionworks. All rights reserved.
 //
 
 import UIKit
@@ -28,7 +26,7 @@ class DaeshSmashTests: XCTestCase {
     
     func testPerformanceExample() {
         // This is an example of a performance test case.
-        self.measureBlock() {
+        self.measure() {
             // Put the code you want to measure the time of here.
         }
     }
